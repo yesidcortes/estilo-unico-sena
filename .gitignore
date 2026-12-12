@@ -1,0 +1,31 @@
+# Variables de entorno y secretos
+.env
+backend/.env
+*.env.local
+
+# Entornos virtuales y caché de Python
+venv/
+.venv/
+env/
+backend/venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node.js / Frontend
+node_modules/
+npm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs y paquetes comprimidos de entrega
+*.log
+*.zip
+entregables/

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar o Crear Cuenta — Estilo Único</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Shared Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="inline-flex items-center gap-2.5 text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-primary-accent text-headline-md" aria-hidden="true">shopping_bag</span>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Estilo Único</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-headline text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Inicio</span>
+          </a>
+          <a href="catalogo.html" class="inline-flex items-center gap-2 px-4 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-headline text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Catálogo</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="carrito.html" aria-label="Carrito de compras" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+            <span id="nav-cart-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">0</span>
+          </a>
+          <a href="admin.html" data-admin-link class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-container hover:bg-surface-container-high border border-outline text-on-surface font-headline text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Admin</span>
+          </a>
+          <div id="nav-auth-slot" class="hidden sm:inline-flex items-center gap-2">
+            <a href="login.html" aria-current="page" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary-hover text-on-primary font-headline text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Ingresar</span>
+            </a>
+          </div>
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-4 py-3 flex flex-col gap-2">
+        <a href="index.html" class="inline-flex items-center gap-2 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-headline text-label-lg">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg">Inicio</span>
+        </a>
+        <a href="catalogo.html" class="inline-flex items-center gap-2 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-headline text-label-lg">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-lg">Catálogo</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+          <a href="admin.html" data-admin-link class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline text-on-surface font-headline text-label-lg">
+            <span data-design-text-token="label-lg">Admin</span>
+          </a>
+          <div id="mobile-auth-slot" class="flex">
+            <a href="login.html" aria-current="page" class="w-full inline-flex items-center justify-center px-3 py-2 rounded bg-primary text-on-primary font-headline text-label-lg">
+              <span data-design-text-token="label-lg">Ingresar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-12">
+      <div class="w-full max-w-md bg-surface-container border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col gap-6">
+        <div class="text-center flex flex-col items-center gap-2">
+          <div class="w-12 h-12 rounded-md bg-surface-container-high border border-outline flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary-accent text-headline-md" aria-hidden="true">person</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tu cuenta en Estilo Único</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Accede a tus pedidos, favoritos y compra más rápido.</p>
+        </div>
+
+        <!-- Inline Auth Feedback -->
+        <div id="auth-feedback" role="alert" class="hidden rounded px-3.5 py-2.5 text-body-sm border"></div>
+
+        <!-- Active Session Box (si el usuario ya inició sesión) -->
+        <div id="active-session-box" class="hidden rounded-md bg-surface-container-low border border-outline p-4 flex flex-col gap-3 text-center">
+          <p id="active-session-text" class="font-body text-body-md text-on-surface"></p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <a href="catalogo.html" class="px-4 py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-headline text-label-lg transition-colors duration-state-change">Ir al Catálogo</a>
+            <button id="active-logout-btn" type="button" class="px-4 py-2 rounded bg-surface-container hover:bg-surface-container-high border border-outline text-on-surface font-headline text-label-lg transition-colors duration-state-change">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div id="auth-tabs-wrapper" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Autenticación" class="grid grid-cols-2 gap-1 p-1 bg-surface-container-low border border-outline-variant rounded-md">
+            <button role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login" tabindex="0" class="py-2.5 px-4 rounded font-headline text-label-lg bg-primary text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Iniciar Sesión</span>
+            </button>
+            <button role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register" tabindex="-1" class="py-2.5 px-4 rounded font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Crear Cuenta</span>
+            </button>
+          </div>
+
+          <!-- Login Panel -->
+          <div role="tabpanel" id="panel-login" aria-labelledby="tab-login" tabindex="0" class="mt-6">
+            <form id="login-form" class="flex flex-col gap-4">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Correo electrónico</span>
+                <input id="login-email" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com" class="w-full bg-surface-container-low border border-outline rounded px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Contraseña</span>
+                <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full bg-surface-container-low border border-outline rounded px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+              </label>
+
+              <button id="login-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-1 w-full inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary font-headline text-label-lg px-5 py-3 rounded transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Iniciar Sesión</span>
+              </button>
+            </form>
+
+            <!-- Demo credentials helper -->
+            <div class="mt-5 pt-4 border-t border-outline-variant text-body-sm text-on-surface-variant flex flex-col gap-1">
+              <span class="font-headline text-label-sm text-primary-accent">Cuentas de prueba (seed.sql):</span>
+              <span>Admin: <code class="text-on-surface">admin@estilounico.com</code> / <code class="text-on-surface">Admin123!</code></span>
+              <span>Cliente: <code class="text-on-surface">cliente@estilounico.com</code> / <code class="text-on-surface">Cliente123!</code></span>
+            </div>
+          </div>
+
+          <!-- Register Panel -->
+          <div role="tabpanel" id="panel-register" aria-labelledby="tab-register" tabindex="0" class="mt-6 hidden">
+            <form id="register-form" class="flex flex-col gap-4">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Nombre completo</span>
+                <input id="register-name" type="text" required minlength="2" autocomplete="name" placeholder="Ej. Camila Rodríguez" class="w-full bg-surface-container-low border border-outline rounded px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Correo electrónico</span>
+                <input id="register-email" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com" class="w-full bg-surface-container-low border border-outline rounded px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Contraseña</span>
+                <input id="register-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres" class="w-full bg-surface-container-low border border-outline rounded px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Confirmar contraseña</span>
+                <input id="register-confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Repite tu contraseña" class="w-full bg-surface-container-low border border-outline rounded px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+              </label>
+
+              <button id="register-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-1 w-full inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary font-headline text-label-lg px-5 py-3 rounded transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Crear Cuenta</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-8 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="inline-flex items-center gap-2 text-on-surface-variant">
+          <span class="material-symbols-outlined text-primary-accent text-title-md" aria-hidden="true">shopping_bag</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">© 2026 Estilo Único. Moda urbana contemporánea.</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Inicio</a>
+          <a href="catalogo.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Catálogo</a>
+          <a href="carrito.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Carrito</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

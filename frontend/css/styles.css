@@ -1,0 +1,119 @@
+/* ============================================================================
+   Estilo Único — Sistema de Diseño Modo Oscuro (Exportado desde Google Stitch)
+   ============================================================================ */
+
+:root {
+  --surface: #0D0C1D;
+  --on-surface: #FFFFFF;
+  --on-surface-variant: #ACA9C0;
+  --surface-container-low: #131226;
+  --surface-container: #17162B;
+  --surface-container-high: #1E1D36;
+  --primary: #6D28D9;
+  --on-primary: #FFFFFF;
+  --primary-hover: #7C3AED;
+  --primary-accent: #A476FF;
+  --outline: #302E41;
+  --outline-variant: #232136;
+  --rating-star: #FACC15;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #DE3730;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Diálogo modal nativo centrado y con fondo oscuro de Stitch */
+dialog#product-modal {
+  margin: auto;
+}
+
+dialog#product-modal::backdrop {
+  background-color: rgba(13, 12, 29, 0.8);
+}
+
+/* Notificaciones flotantes (Toast) acordes a la paleta oscura */
+.eu-toast-container {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 24rem;
+  pointer-events: none;
+}
+
+.eu-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--surface-container-high);
+  border: 1px solid var(--outline);
+  color: var(--on-surface);
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  animation: eu-toast-enter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.eu-toast--success {
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.eu-toast--error {
+  border-color: rgba(222, 55, 48, 0.65);
+}
+
+.eu-toast--info {
+  border-color: rgba(164, 118, 255, 0.55);
+}
+
+@keyframes eu-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Esqueleto de carga suave para tarjetas y filas */
+.eu-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-container) 25%,
+    var(--surface-container-high) 50%,
+    var(--surface-container) 75%
+  );
+  background-size: 200% 100%;
+  animation: eu-shimmer 1.4s infinite linear;
+}
+
+@keyframes eu-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

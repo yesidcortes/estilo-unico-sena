@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Completo — Estilo Único</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Shared Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="inline-flex items-center gap-2.5 text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-primary-accent text-headline-md" aria-hidden="true">shopping_bag</span>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Estilo Único</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-headline text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Inicio</span>
+          </a>
+          <a href="catalogo.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-headline text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Catálogo</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="carrito.html" aria-label="Carrito de compras" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+            <span id="nav-cart-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">0</span>
+          </a>
+          <a href="admin.html" data-admin-link class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-container hover:bg-surface-container-high border border-outline text-on-surface font-headline text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Admin</span>
+          </a>
+          <div id="nav-auth-slot" class="hidden sm:inline-flex items-center gap-2">
+            <a href="login.html" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-headline text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Ingresar</span>
+            </a>
+          </div>
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-4 py-3 flex flex-col gap-2">
+        <a href="index.html" class="inline-flex items-center gap-2 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-headline text-label-lg">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg">Inicio</span>
+        </a>
+        <a href="catalogo.html" aria-current="page" class="inline-flex items-center gap-2 px-3 py-2 rounded bg-primary text-on-primary font-headline text-label-lg">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-lg">Catálogo</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+          <a href="admin.html" data-admin-link class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline text-on-surface font-headline text-label-lg">
+            <span data-design-text-token="label-lg">Admin</span>
+          </a>
+          <div id="mobile-auth-slot" class="flex">
+            <a href="login.html" class="w-full inline-flex items-center justify-center px-3 py-2 rounded bg-primary text-on-primary font-headline text-label-lg">
+              <span data-design-text-token="label-lg">Ingresar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <!-- Page Title -->
+      <div class="flex flex-col gap-1 mb-8">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Catálogo de Productos</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Explora nuestra colección completa</p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1">
+          <span class="sr-only font-headline text-label-lg" data-design-text-token="label-lg">Buscar productos</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="catalog-search" type="search" placeholder="Buscar productos..." class="w-full bg-surface-container border border-outline-variant rounded pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none transition-colors duration-state-change">
+          </div>
+        </label>
+
+        <button id="toggle-filters-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-expanded="true" class="inline-flex items-center justify-center gap-2 bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline font-headline text-label-lg px-5 py-2.5 rounded transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg">Filtros</span>
+        </button>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div id="category-filters" class="flex flex-wrap items-center gap-2 mb-6">
+        <button type="button" data-category="Todos" class="filter-chip px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Todos</span>
+        </button>
+        <button type="button" data-category="Camisetas" class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Camisetas</span>
+        </button>
+        <button type="button" data-category="Pantalones" class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Pantalones</span>
+        </button>
+        <button type="button" data-category="Sudaderas" class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Sudaderas</span>
+        </button>
+        <button type="button" data-category="Chaquetas" class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Chaquetas</span>
+        </button>
+        <button type="button" data-category="Calzado" class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Calzado</span>
+        </button>
+        <button type="button" data-category="Camisas" class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Camisas</span>
+        </button>
+        <button type="button" data-category="Shorts" class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Shorts</span>
+        </button>
+        <button type="button" data-category="Polos" class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Polos</span>
+        </button>
+      </div>
+
+      <!-- Results Counter -->
+      <p id="results-counter" class="font-body text-body-sm text-on-surface-variant mb-6 tabular-nums" data-design-text-token="body-sm">
+        Cargando catálogo...
+      </p>
+
+      <!-- Status / Error Message -->
+      <div id="catalog-status" class="hidden mb-6 p-4 rounded-md bg-surface-container border border-outline text-body-sm text-on-surface-variant"></div>
+
+      <!-- 4-Column Product Grid (Cargado desde MySQL) -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div class="h-96 rounded-md border border-outline-variant eu-skeleton"></div>
+        <div class="h-96 rounded-md border border-outline-variant eu-skeleton"></div>
+        <div class="h-96 rounded-md border border-outline-variant eu-skeleton"></div>
+        <div class="h-96 rounded-md border border-outline-variant eu-skeleton"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-8 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="inline-flex items-center gap-2 text-on-surface-variant">
+          <span class="material-symbols-outlined text-primary-accent text-title-md" aria-hidden="true">shopping_bag</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">© 2026 Estilo Único. Moda urbana contemporánea.</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Inicio</a>
+          <a href="carrito.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Carrito</a>
+          <a href="login.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Cuenta</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module" src="js/catalogo.js"></script>
+</body>
+</html>
